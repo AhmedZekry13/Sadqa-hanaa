@@ -47,6 +47,36 @@ details.card[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1
 select{font:inherit;width:100%;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:8px}
 a{color:var(--accent)}
 footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
+
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{font:inherit;border:0;background:transparent;color:var(--mute);padding:7px 20px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--card);font-weight:600}
+.az .azb{font:inherit;border:0;background:var(--soft);color:var(--accent);padding:6px 20px;border-radius:999px;cursor:pointer;margin-top:8px;font-weight:600}
+.az.done{opacity:.55}
+.az.done .azb{background:var(--accent);color:var(--card)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;text-align:start}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.dial{position:relative;display:block;width:min(260px,72vw);aspect-ratio:1;margin:14px auto;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--ink);background:radial-gradient(circle at 30% 25%,var(--card),var(--soft));box-shadow:0 10px 30px rgba(43,106,158,.18),inset 0 0 0 1px var(--line);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.dial:active{transform:scale(.98)}
+.dial.pulse{animation:pl .6s}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(43,106,158,.55)}100%{box-shadow:0 0 0 34px rgba(43,106,158,0)}}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.trk{fill:none;stroke:var(--line);stroke-width:8}
+.prg{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-dasharray:552.92;stroke-dashoffset:552.92;transition:stroke-dashoffset .15s}
+.dn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dn #tCount{font-family:Amiri,serif;font-size:4.2rem;font-weight:700;color:var(--accent);line-height:1.1}
+.dn small{color:var(--mute);font-size:.9rem}
+.tstats{display:flex;justify-content:space-around;margin:4px 0 12px}
+.tstats b{display:block;font-size:1.3rem;color:var(--accent);line-height:1.4}
+.tstats span{font-size:.78rem;color:var(--mute)}
+.tgt{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.tctl{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tctl .btn{margin-top:6px;padding:7px 16px;font-size:.9rem}
+.bsm{display:block;text-align:center;color:var(--accent);margin-bottom:6px}
+.vn{font-family:Amiri,serif;font-size:1rem;color:var(--accent)}
+.qerr{text-align:center}
 </style>
 </head>
 <body>
@@ -63,7 +93,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
 <nav id="tabs">
   <button data-t="dua" class="on">أدعية</button>
   <button data-t="quran">قرآن</button>
-  <button data-t="adhkar">أذكار</button>
+  <button data-t="azkar">أذكار</button>
   <button data-t="tasbeeh">مسبحة</button>
 </nav>
 
@@ -72,33 +102,52 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
     <div class="count" id="amenCount">0</div>
     <button class="btn" id="amenBtn">آمين، اللهم ارحمها</button>
     <p class="note">العدّاد بيعدّ دعواتك إنت على جهازك.</p></div>
-  <h3>أدعية من السنة للميت</h3><div id="duaSunna"></div>
-  <h3>أدعية للميت</h3><div id="duaMayyit"></div>
+  <h3>أدعية للميت</h3><div id="duaSunna"></div>
+  <h3>أدعية أخرى للميت</h3><div id="duaMayyit"></div>
   <h3>أدعية كان النبي ﷺ يحبها</h3><div id="duaProphet"></div>
   <h3>أدعية من القرآن</h3><div id="duaQuran"></div>
 </section>
 
 <section id="quran">
-  <h3>آيات وسور عظيمة</h3><div id="surahBig"></div>
-  <h3>السور القصيرة</h3><div id="surahShort"></div>
+  <h3>آيات عظيمة</h3><div id="surahBig"></div>
+  <h3>سور مختارة (بترتيب المصحف)</h3><div id="qFeat"></div>
+  <h3>جزء عمّ</h3><div id="qJuz"></div>
   <div class="card"><h2>مصحف كامل</h2>
     <p>للقراءة من المصحف كاملًا من مصدر موثوق:</p>
-    <p><a href="https://quran.com/ar/67" target="_blank" rel="noopener">سورة الملك</a> · <a href="https://quran.com/ar/18" target="_blank" rel="noopener">سورة الكهف</a> · <a href="https://quran.com/ar/36" target="_blank" rel="noopener">سورة يس</a> · <a href="https://quran.com/ar/2" target="_blank" rel="noopener">سورة البقرة</a> · <a href="https://quran.com/ar" target="_blank" rel="noopener">المصحف كامل</a></p></div>
+    <p><a href="https://quran.com/ar" target="_blank" rel="noopener">المصحف كامل على quran.com</a></p></div>
 </section>
 
-<section id="adhkar">
-  <div id="adhkarList"></div>
+<section id="azkar">
+  <div class="card center">
+    <div class="chips" id="azCats"></div>
+    <p class="note" id="azNote"></p>
+    <button class="btn soft" id="azReset">إعادة العدّ من الأول</button>
+  </div>
+  <div id="azList"></div>
 </section>
 
 <section id="tasbeeh">
-  <div class="card center"><h2>مسبحة إلكترونية</h2>
-    <select id="zSel"></select>
+  <div class="card center">
+    <div class="chips" id="tChips"></div>
     <p class="ar" id="zikr"></p>
-    <button class="btn tasbeeh" id="tBtn">سبّح</button>
-    <div class="count" id="tCount">0</div>
-    <div class="note" id="tTarget"></div>
-    <button class="btn soft" id="tReset">تصفير</button>
-    <p class="note">اهدِ ثواب تسبيحك لروحها.</p></div>
+    <button class="dial" id="tBtn" aria-label="سبّح">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="88"/><circle class="prg" id="tRing" cx="100" cy="100" r="88"/></svg>
+      <span class="dn"><span id="tCount">0</span><small id="tTarget"></small></span>
+    </button>
+    <div class="tstats">
+      <div><b id="tRounds">0</b><span>دورات</span></div>
+      <div><b id="tTotal">0</b><span>مرات لهذا الذكر</span></div>
+      <div><b id="tAll">0</b><span>إجمالي كل الأذكار</span></div>
+    </div>
+    <div class="note">الهدف</div>
+    <div class="tgt" id="tTargets"></div>
+    <div class="tctl">
+      <button class="btn soft" id="tUndo">تراجع</button>
+      <button class="btn soft" id="tReset">تصفير</button>
+      <button class="btn soft" id="tVib">الاهتزاز: يعمل</button>
+    </div>
+    <p class="note">اضغط على الدائرة للتسبيح، واهدِ ثواب تسبيحك لروحها. العدّ محفوظ على جهازك.</p>
+  </div>
 </section>
 
 <footer>اللهم اجعل هذا العمل في ميزان حسناتها 🤍</footer>
@@ -219,22 +268,137 @@ adhkar.push(
 ["حمد الله","الْحَمْدُ لِلَّهِ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ.","رواه مسلم"]
 );
 const tasbeeh=[
-["سُبْحَانَ اللَّهِ",33],["الْحَمْدُ لِلَّهِ",33],["اللَّهُ أَكْبَرُ",34],
-["لَا إِلَهَ إِلَّا اللَّهُ",100],["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100],["سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ",100],
-["لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",100],["أَسْتَغْفِرُ اللَّهَ",100],["أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",100],
-["اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",100],
-["سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",100],
-["لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",100],
-["رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",100],
-["حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7],
-["لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",0],
-["يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",0],
-["الْحَمْدُ لِلَّهِ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ",0],
-["لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",0],
-["اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا",0],
-["اللَّهُمَّ اجْعَلْ قَبْرَهَا رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ",0],
-["اللَّهُمَّ اجْمَعْنَا بِهَا فِي الْفِرْدَوْسِ الْأَعْلَى",0]
+["سُبْحَانَ اللَّهِ",33,"سبحان الله"],["الْحَمْدُ لِلَّهِ",33,"الحمد لله"],["اللَّهُ أَكْبَرُ",34,"الله أكبر"],
+["لَا إِلَهَ إِلَّا اللَّهُ",100,"لا إله إلا الله"],["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",100,"سبحان الله وبحمده"],
+["سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ",100,"العظيم وبحمده"],["لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",100,"لا حول ولا قوة"],
+["أَسْتَغْفِرُ اللَّهَ",100,"أستغفر الله"],["أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",100,"الاستغفار الكامل"],
+["اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",100,"الصلاة على النبي"],
+["سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",100,"الباقيات الصالحات"],
+["لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",100,"التهليل الكامل"],
+["رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",100,"رب اغفر لي"],
+["حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",7,"حسبي الله"],
+["لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",0,"دعاء يونس"],
+["يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",0,"يا حي يا قيوم"],
+["الْحَمْدُ لِلَّهِ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ",0,"حمدًا كثيرًا"],
+["لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",0,"الشهادة"],
+["اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا",0,"اغفر لها وارحمها"],
+["اللَّهُمَّ اجْعَلْ قَبْرَهَا رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ",0,"روضة من الجنة"],
+["اللَّهُمَّ اجْمَعْنَا بِهَا فِي الْفِرْدَوْسِ الْأَعْلَى",0,"الفردوس الأعلى"]
 ];
+
+
+const AZ=[
+['أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ. '+surahBig[0][1],1,'آية الكرسي · رواه النسائي والحاكم',''],
+[surahShort[1][1]+' '+surahShort[2][1]+' '+surahShort[3][1],3,'الإخلاص والمعوذتان · ثلاث مرات · رواه أبو داود والترمذي',''],
+['‹أَصْبَحْنَا وَأَصْبَحَ|أَمْسَيْنَا وَأَمْسَى› الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا ‹الْيَوْمِ|اللَّيْلَةِ› وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا ‹الْيَوْمِ|اللَّيْلَةِ› وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.',1,'رواه مسلم',''],
+['اللَّهُمَّ بِكَ ‹أَصْبَحْنَا|أَمْسَيْنَا›، وَبِكَ ‹أَمْسَيْنَا|أَصْبَحْنَا›، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ ‹النُّشُورُ|الْمَصِيرُ›.',1,'رواه الترمذي',''],
+[adhkar[0][1],1,'سيد الاستغفار · رواه البخاري',''],
+['اللَّهُمَّ إِنِّي ‹أَصْبَحْتُ|أَمْسَيْتُ› أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.',4,'أربع مرات · رواه أبو داود',''],
+['اللَّهُمَّ مَا ‹أَصْبَحَ|أَمْسَى› بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.',1,'رواه أبو داود',''],
+['اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.',3,'ثلاث مرات · رواه أبو داود',''],
+['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.',3,'ثلاث مرات · رواه أبو داود',''],
+['حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.',7,'سبع مرات · أثر عن أبي الدرداء رضي الله عنه، رواه أبو داود',''],
+['اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.',1,'رواه أبو داود وابن ماجه',''],
+['اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.',1,'رواه الترمذي وأبو داود',''],
+['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.',3,'ثلاث مرات · رواه أبو داود والترمذي',''],
+['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.',3,'ثلاث مرات · رواه أبو داود والترمذي',''],
+['يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.',1,'رواه الحاكم',''],
+['‹أَصْبَحْنَا|أَمْسَيْنَا› عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.',1,'رواه أحمد',''],
+['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',1,'رواه ابن ماجه','m'],
+['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.',3,'ثلاث مرات · رواه الترمذي','e'],
+['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.',1,'مائة مرة · رواه مسلم (استخدم المسبحة للعد)',''],
+['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',10,'عشر مرات · جاء في السنة النبوية',''],
+['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.',3,'ثلاث مرات · رواه مسلم',''],
+['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.',1,'مائة مرة في اليوم · رواه البخاري ومسلم (استخدم المسبحة للعد)',''],
+['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.',10,'عشر مرات · رواه الطبراني','']
+];
+AZ.splice(16,0,
+['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ.',1,'رواه أبو داود',''],
+['اللَّهُمَّ إِنَّا نَعُوذُ بِكَ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ، وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ.',3,'ثلاث مرات · رواه أحمد',''],
+[surahBig[1][1],1,'خواتيم سورة البقرة · من قرأ بهما في ليلة كفتاه · متفق عليه','e']
+);
+const OTHER={
+pr:[
+['أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ. اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.',1,'رواه مسلم'],
+['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.',1,'متفق عليه'],
+['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، لَا إِلَهَ إِلَّا اللَّهُ، وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلَّا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ.',1,'رواه مسلم'],
+['سُبْحَانَ اللَّهِ',1,'ثلاثًا وثلاثين مرة · رواه مسلم (استخدم المسبحة للعد)'],
+['الْحَمْدُ لِلَّهِ',1,'ثلاثًا وثلاثين مرة · رواه مسلم (استخدم المسبحة للعد)'],
+['اللَّهُ أَكْبَرُ',1,'ثلاثًا وثلاثين مرة · رواه مسلم (استخدم المسبحة للعد)'],
+['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',1,'تمام المائة · رواه مسلم'],
+[surahBig[0][1],1,'آية الكرسي بعد كل صلاة · رواه النسائي'],
+[surahShort[1][1]+' '+surahShort[2][1]+' '+surahShort[3][1],1,'بعد كل صلاة، وثلاث مرات بعد الفجر والمغرب · رواه أبو داود والترمذي'],
+['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ.',1,'رواه أبو داود والنسائي'],
+['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.',10,'عشر مرات بعد الفجر والمغرب · رواه الترمذي'],
+['اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',1,'بعد سلام صلاة الفجر · رواه ابن ماجه']
+],
+sl:[
+[surahBig[0][1],1,'آية الكرسي عند النوم · رواه البخاري'],
+[surahBig[1][1],1,'خواتيم سورة البقرة · متفق عليه'],
+[surahShort[1][1]+' '+surahShort[2][1]+' '+surahShort[3][1],3,'ثلاث مرات، تنفث في كفيك وتمسح بهما جسدك · رواه البخاري'],
+['بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.',1,'متفق عليه'],
+['اللَّهُمَّ إِنَّكَ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا، لَكَ مَمَاتُهَا وَمَحْيَاهَا، إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا، وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ.',1,'رواه مسلم'],
+['اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَى مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ.',1,'متفق عليه'],
+['اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.',3,'ثلاث مرات · رواه أبو داود والترمذي'],
+['سُبْحَانَ اللَّهِ (٣٣)، الْحَمْدُ لِلَّهِ (٣٣)، اللَّهُ أَكْبَرُ (٣٤).',1,'رواه البخاري ومسلم (استخدم المسبحة للعد)'],
+['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.',1,'رواه البخاري']
+],
+wk:[
+['الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ.',1,'رواه البخاري'],
+['الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ.',1,'رواه الترمذي'],
+['لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، اللَّهُمَّ اغْفِرْ لِي.',1,'لمن استيقظ من الليل · رواه البخاري']
+],
+hm:[
+['بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ.',1,'عند الخروج من المنزل · رواه أبو داود والترمذي'],
+['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ.',1,'عند الخروج من المنزل · رواه أبو داود والترمذي'],
+['بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا، ثُمَّ يُسَلِّمُ عَلَى أَهْلِهِ.',1,'عند دخول المنزل · رواه أبو داود'],
+['بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ.',1,'عند دخول المسجد · رواه أبو داود وابن ماجه'],
+['بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.',1,'عند الخروج من المسجد · رواه مسلم وابن ماجه']
+],
+fd:[
+['بِسْمِ اللَّهِ.',1,'قبل الطعام · رواه أبو داود والترمذي'],
+['بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ.',1,'إذا نسي التسمية في أوله · رواه أبو داود والترمذي'],
+['الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ.',1,'بعد الطعام · رواه أبو داود والترمذي']
+],
+wd:[
+['أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ.',1,'بعد الوضوء · رواه مسلم'],
+['اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ.',1,'بعد الوضوء · رواه الترمذي'],
+['أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، رَضِيتُ بِاللَّهِ رَبًّا، وَبِمُحَمَّدٍ رَسُولًا، وَبِالْإِسْلَامِ دِينًا.',1,'عند سماع المؤذن · رواه مسلم'],
+['اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ.',1,'بعد الأذان · رواه البخاري']
+],
+gn:adhkar.map(a=>[a[1],0,a[2],'',a[0]])
+};
+const CATS=[['m','أذكار الصباح'],['e','أذكار المساء'],['pr','بعد الصلاة'],['sl','النوم'],['wk','الاستيقاظ'],['hm','المنزل والمسجد'],['fd','الطعام'],['wd','الوضوء والأذان'],['gn','أذكار عامة']];
+const tk=(t,m)=>t.replace(/‹([^|›]+)\|([^›]+)›/g,(_,a,b)=>m==='e'?b:a);
+let azC=(new Date().getHours()<15)?'m':'e';
+const azKey=()=>{const d=new Date();return 'az-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'-'+azC};
+const azLoad=()=>{try{return JSON.parse(localStorage.getItem(azKey()))||{}}catch(e){return {}}};
+const azSave=()=>{try{localStorage.setItem(azKey(),JSON.stringify(azS))}catch(e){}};
+let azS=azLoad();
+const azItems=c=>(c==='m'||c==='e')?AZ.map((a,i)=>[a,i]).filter(x=>!x[0][3]||x[0][3]===c):(OTHER[c]||[]).map((a,i)=>[a,i]);
+$('#azCats').innerHTML=CATS.map(c=>'<button class="chip" data-c="'+c[0]+'">'+c[1]+'</button>').join('');
+function azRender(){
+  document.querySelectorAll('#azCats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===azC));
+  const on=document.querySelector('#azCats .chip.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
+  const items=azItems(azC);let done=0,total=0;
+  $('#azList').innerHTML=items.map(([a,id])=>{
+    const counted=a[1]>0;let btn='',cls='card az';
+    if(counted){total++;const left=azS[id]!==undefined?azS[id]:a[1];const d=left<=0;if(d){done++;cls+=' done'}
+      btn='<button class="azb" data-id="'+id+'">'+(d?'تم ✓':(a[1]>1?'باقي '+left:'تم'))+'</button>'}
+    return '<div class="'+cls+'">'+(a[4]?'<h2>'+a[4]+'</h2>':'')+'<p class="ar">'+tk(a[0],azC)+'</p><p class="src">'+a[2]+'</p>'+btn+'</div>';
+  }).join('');
+  $('#azNote').textContent=total?('أنجزت '+done+' من '+total+(done===total?' — تقبّل الله منك 🤍':'')):'';
+  $('#azReset').style.display=total?'':'none';
+}
+$('#azCats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;azC=b.dataset.c;azS=azLoad();azRender()};
+$('#azList').onclick=e=>{
+  const b=e.target.closest('.azb');if(!b)return;
+  const id=+b.dataset.id,a=azItems(azC).find(x=>x[1]===id)[0];let left=azS[id]!==undefined?azS[id]:a[1];
+  left=left>0?left-1:a[1];azS[id]=left;azSave();
+  if(navigator.vibrate&&left===0)navigator.vibrate(30);
+  azRender();
+};
+$('#azReset').onclick=()=>{azS={};azSave();azRender()};
 
 function cards(id,arr,open){
   const el=$(id);
@@ -243,8 +407,43 @@ function cards(id,arr,open){
 function folds(id,arr){
   $(id).innerHTML=arr.map(a=>`<details class="card"><summary>${a[0]}${a[2]?' <span class="src">('+a[2]+')</span>':''}</summary><p class="ar">${a[1]}</p></details>`).join('');
 }
-cards('#duaSunna',duaSunna);cards('#duaMayyit',duaMayyit);cards('#duaProphet',duaProphet);cards('#duaQuran',duaQuran);cards('#adhkarList',adhkar);
-folds('#surahBig',surahBig);folds('#surahShort',surahShort);
+cards('#duaSunna',duaSunna);cards('#duaMayyit',duaMayyit);cards('#duaProphet',duaProphet);cards('#duaQuran',duaQuran);
+folds('#surahBig',surahBig.slice(0,2));
+const SN={1:['الفاتحة',7],2:['البقرة',286],32:['السجدة',30],36:['يس',83],39:['الزمر',75],50:['ق',45],51:['الذاريات',60],53:['النجم',62],55:['الرحمن',78],56:['الواقعة',96],67:['الملك',30],
+78:['النبأ',40],79:['النازعات',46],80:['عبس',42],81:['التكوير',29],82:['الانفطار',19],83:['المطففين',36],84:['الانشقاق',25],85:['البروج',22],86:['الطارق',17],87:['الأعلى',19],88:['الغاشية',26],89:['الفجر',30],90:['البلد',20],91:['الشمس',15],92:['الليل',21],93:['الضحى',11],94:['الشرح',8],95:['التين',8],96:['العلق',19],97:['القدر',5],98:['البينة',8],99:['الزلزلة',8],100:['العاديات',11],101:['القارعة',11],102:['التكاثر',8],103:['العصر',3],104:['الهمزة',9],105:['الفيل',5],106:['قريش',4],107:['الماعون',7],108:['الكوثر',3],109:['الكافرون',6],110:['النصر',3],111:['المسد',5],112:['الإخلاص',4],113:['الفلق',5],114:['الناس',6]};
+const FEAT=[1,2,32,36,39,50,51,53,55,56,67];
+const JUZ=[];for(let n=78;n<=114;n++)JUZ.push(n);
+const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const embFor=n=>{const f=[...surahShort,...surahBig].find(x=>x[0]==='سورة '+SN[n][0]);return f?f[1]:null};
+const qCard=n=>{const t=embFor(n);return '<details class="card qs" data-n="'+n+'"'+(t?' data-e="1"':'')+'><summary>سورة '+SN[n][0]+' <span class="src">('+SN[n][1]+(SN[n][1]>10?' آية':' آيات')+')</span></summary><div class="qbody">'+(t?'<p class="ar">'+t+'</p>':'<p class="note">جارٍ التحميل…</p>')+'</div></details>'};
+$('#qFeat').innerHTML=FEAT.map(qCard).join('');
+$('#qJuz').innerHTML=JUZ.map(qCard).join('');
+const QSRC=[
+ [n=>'https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number='+n,j=>j.verses.map(v=>v.text_uthmani)],
+ [n=>'https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani',(j,n)=>j.data.ayahs.map((a,i)=>{let t=a.text;if(i===0&&n!==1&&n!==9&&t.startsWith('بِسْمِ')){t=t.split(' ').slice(4).join(' ')}return t})]
+];
+async function fetchSurah(n){
+  try{const c=localStorage.getItem('qs-'+n);if(c){const a=JSON.parse(c);if(a.length===SN[n][1])return a}}catch(e){}
+  for(const [url,parse] of QSRC){
+    try{
+      const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),15000);
+      const r=await fetch(url(n),{signal:ctl.signal});clearTimeout(to);
+      if(!r.ok)continue;
+      const a=parse(await r.json(),n);
+      if(Array.isArray(a)&&a.length===SN[n][1]&&a.every(x=>typeof x==='string'&&x.length)){try{localStorage.setItem('qs-'+n,JSON.stringify(a))}catch(e){}return a}
+    }catch(e){}
+  }
+  return null;
+}
+async function loadSurah(d){
+  const n=+d.dataset.n,body=d.querySelector('.qbody');
+  d.dataset.l='1';body.innerHTML='<p class="note">جارٍ التحميل…</p>';
+  const v=await fetchSurah(n);
+  if(!v){d.dataset.l='';body.innerHTML='<div class="qerr"><p class="note">تعذّر تحميل السورة الآن. تأكد من الاتصال بالإنترنت وجرّب مرة أخرى، أو اقرأها مباشرة من المصحف.</p><button class="btn soft qretry">إعادة المحاولة</button> <a href="https://quran.com/ar/'+n+'" target="_blank" rel="noopener">اقرأها على quran.com</a></div>';return}
+  body.innerHTML='<p class="ar">'+(n!==1&&n!==9?'<span class="bsm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>':'')+v.map((t,i)=>t+' <span class="vn">﴿'+toAr(i+1)+'﴾</span>').join(' ')+'</p>';
+}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('qs')&&d.open&&!d.dataset.e&&!d.dataset.l)loadSurah(d)},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qretry');if(b)loadSurah(b.closest('.qs'))});
 
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
@@ -254,17 +453,44 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
 let amen=st.get('amen');$('#amenCount').textContent=amen;
 $('#amenBtn').onclick=()=>{amen++;st.set('amen',amen);$('#amenCount').textContent=amen};
 
-let tc=0,zi=0;
-function renderT(){
-  $('#tCount').textContent=tc;
-  const t=tasbeeh[zi][1];
-  $('#tTarget').textContent=!t?'عدّ مفتوح':(tc>=t?('تم الهدف ('+t+')، تقبّل الله منك 🤍'):('الهدف: '+t+' · المتبقي '+(t-tc)));
+const TS=(()=>{try{return JSON.parse(localStorage.getItem('tsb'))||{}}catch(e){return {}}})();
+TS.z=(TS.z>=0&&TS.z<tasbeeh.length)?TS.z:0;TS.all=TS.all||0;TS.d=TS.d||{};TS.v=TS.v!==false;
+const tcur=()=>TS.d[TS.z]||(TS.d[TS.z]={c:0,r:0,n:0,t:tasbeeh[TS.z][1]});
+const tsave=()=>{try{localStorage.setItem('tsb',JSON.stringify(TS))}catch(e){}};
+const vib=p=>{if(TS.v&&navigator.vibrate)navigator.vibrate(p)};
+const TARGETS=[33,100,500,1000,0];
+$('#tChips').innerHTML=tasbeeh.map((t,i)=>'<button class="chip" data-i="'+i+'">'+t[2]+'</button>').join('');
+$('#tTargets').innerHTML=TARGETS.map(t=>'<button class="chip" data-t="'+t+'">'+(t||'مفتوح')+'</button>').join('');
+function trender(){
+  const d=tcur(),t=d.t;
+  $('#zikr').textContent=tasbeeh[TS.z][0];
+  $('#tCount').textContent=d.c;
+  $('#tTarget').textContent=t?('من '+t):'عدّ مفتوح';
+  $('#tRing').style.strokeDashoffset=t?(552.92*(1-Math.min(d.c/t,1))):552.92;
+  $('#tRounds').textContent=d.r;$('#tTotal').textContent=d.n;$('#tAll').textContent=TS.all;
+  $('#tVib').textContent='الاهتزاز: '+(TS.v?'يعمل':'متوقف');
+  document.querySelectorAll('#tChips .chip').forEach(c=>c.classList.toggle('on',+c.dataset.i===TS.z));
+  document.querySelectorAll('#tTargets .chip').forEach(c=>c.classList.toggle('on',+c.dataset.t===t));
+  const on=document.querySelector('#tChips .chip.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
 }
-$('#zSel').innerHTML=tasbeeh.map((t,i)=>'<option value="'+i+'">'+t[0]+(t[1]?' ('+t[1]+')':'')+'</option>').join('');
-$('#zikr').textContent=tasbeeh[0][0];renderT();
-$('#zSel').onchange=e=>{zi=+e.target.value;tc=0;$('#zikr').textContent=tasbeeh[zi][0];renderT()};
-$('#tBtn').onclick=()=>{tc++;renderT();const t=tasbeeh[zi][1];if(navigator.vibrate)navigator.vibrate(t&&tc===t?[60,40,60]:15)};
-$('#tReset').onclick=()=>{tc=0;renderT()};
+function tap(){
+  const d=tcur();d.c++;d.n++;TS.all++;
+  if(d.t&&d.c>=d.t){d.c=0;d.r++;vib([80,50,80]);const b=$('#tBtn');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}else vib(12);
+  trender();tsave();
+}
+$('#tBtn').onclick=tap;
+$('#tChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;TS.z=+c.dataset.i;trender();tsave()};
+$('#tTargets').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const d=tcur();d.t=+c.dataset.t;if(d.t&&d.c>=d.t)d.c=0;trender();tsave()};
+$('#tUndo').onclick=()=>{const d=tcur();if(d.c>0){d.c--;d.n--;TS.all--}else if(d.r>0&&d.t){d.r--;d.c=d.t-1;d.n--;TS.all--}trender();tsave()};
+let rt=null;
+$('#tReset').onclick=()=>{
+  const btn=$('#tReset');
+  if(!rt){btn.textContent='اضغط للتأكيد';rt=setTimeout(()=>{rt=null;btn.textContent='تصفير'},3000);return}
+  clearTimeout(rt);rt=null;btn.textContent='تصفير';
+  const d=tcur();TS.all=Math.max(0,TS.all-d.n);d.c=0;d.r=0;d.n=0;trender();tsave();
+};
+$('#tVib').onclick=()=>{TS.v=!TS.v;trender();tsave()};
+trender();azRender();
 $('#shareBtn').onclick=async()=>{
   const data={title:document.title,text:'صدقة جارية عن روح هناء سالم جمعه عبدالحليم، ادعُ لها واقرأ لها',url:location.href.split('#')[0]};
   try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
