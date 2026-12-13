@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>صدقة جارية عن روح هناء سالم جمعه عبدالحليم</title>
+<title>صدقة جارية عن روح المغفور لها بإذن الله تعالى هناء سالم أحمد جمعة عبد الحليم</title>
 <meta name="claude:search" content="صفحة صدقة جارية عن روح متوفاة، فيها أدعية كثيرة للميت وأدعية قرآنية، وسور قصيرة وآية الكرسي، وأذكار ومسبحة إلكترونية وعداد آمين. تصميم هادئ بالعربية من اليمين لليسار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
@@ -102,14 +102,14 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
 <div class="wrap">
 <header>
   <div class="ayah">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
-  <h1>صدقة جارية عن روح</h1>
-  <div class="name">هناء سالم جمعه عبدالحليم</div>
+  <h1>صدقة جارية عن روح المغفور لها بإذن الله تعالى</h1>
+  <div class="name">هناء سالم أحمد جمعة عبد الحليم</div>
   <p class="sub">رحمها الله وأسكنها فسيح جناته</p>
   <button class="btn" id="shareBtn">شارك الصفحة صدقة جارية</button>
   <p class="note" id="shareMsg"></p>
 </header>
   <div class="card" id="installCard" style="display:none;margin-top:12px">
-    <h2>ثبّت الموقع كتطبيق على موبايلك</h2>
+    <h2>ثبّت الموقع كتطبيق على هاتفك</h2>
     <p class="note" id="installTxt" style="margin-top:0"></p>
     <button class="btn" id="installBtn" style="display:none">تثبيت</button>
     <button class="btn soft" id="installClose">لاحقًا</button>
@@ -119,7 +119,6 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
 <nav id="tabs">
   <button data-t="dua" class="on">أدعية</button>
   <button data-t="quran">قرآن</button>
-  <button data-t="wird">الورد</button>
   <button data-t="azkar">أذكار</button>
   <button data-t="tasbeeh">مسبحة</button>
 </nav>
@@ -128,7 +127,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
   <div class="card center"><h2>ادعُ لها</h2>
     <div class="count" id="amenCount">0</div>
     <button class="btn" id="amenBtn">آمين، اللهم ارحمها</button>
-    <p class="note">العدّاد بيعدّ دعواتك إنت على جهازك.</p></div>
+    <p class="note">هذا العدّاد يحسب دعواتك أنت على جهازك فقط.</p></div>
   <h3>أدعية للميت</h3><div id="duaSunna"></div>
   <h3>أدعية أخرى للميت</h3><div id="duaMayyit"></div>
   <h3>أدعية كان النبي ﷺ يحبها</h3><div id="duaProphet"></div>
@@ -136,23 +135,24 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
 </section>
 
 <section id="quran">
-  <h3>آيات عظيمة</h3><div id="surahBig"></div>
-  <h3>سور مختارة (بترتيب المصحف)</h3><div id="qFeat"></div>
-  <h3>جزء عمّ</h3><div id="qJuz"></div>
-  <div class="card"><h2>مصحف كامل</h2>
-    <p>للقراءة من المصحف كاملًا من مصدر موثوق:</p>
-    <p><a href="https://quran.com/ar" target="_blank" rel="noopener">المصحف كامل على quran.com</a></p></div>
-</section>
-
-<section id="wird">
-  <div class="card center" id="wirdMsg" style="display:none"></div>
-  <div id="wirdHome" style="display:none">
-    <div class="card" id="wirdResume" style="display:none"></div>
-    <div class="card center">
-      <div class="seg" id="wSeg"><button data-m="j" class="on">الأجزاء</button><button data-m="s">السور</button></div>
-      <p class="note" id="wProg"></p>
+  <div id="qMain">
+    <h3>آيات عظيمة</h3><div id="surahBig"></div>
+    <div class="card center" id="wirdMsg" style="display:none"></div>
+    <div id="wirdHome" style="display:none">
+      <div class="card" id="wirdResume" style="display:none"></div>
+      <h3>فتح سريع</h3>
+      <div class="wgrid" id="wQuick"></div>
+      <h3>القرآن الكريم كاملًا</h3>
+      <div class="card center">
+        <div class="seg" id="wSeg"><button data-m="j" class="on">الأجزاء</button><button data-m="s">السور</button></div>
+        <p class="note" id="wProg"></p>
+      </div>
+      <div id="wList"></div>
     </div>
-    <div id="wList"></div>
+    <div id="qFallback" style="display:none">
+      <h3>سور مختارة (بترتيب المصحف)</h3><div id="qFeat"></div>
+      <h3>جزء عمّ</h3><div id="qJuz"></div>
+    </div>
   </div>
   <div id="wirdRead" style="display:none">
     <div class="card"><div class="wbar">
@@ -160,7 +160,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
       <b id="wTitle"></b>
       <span><button class="btn soft" id="wMinus" style="margin:0;padding:6px 14px">A−</button> <button class="btn soft" id="wPlus" style="margin:0;padding:6px 14px">A+</button></span>
     </div></div>
-    <div class="card"><div id="wText"></div><p class="note">اضغط على أي آية لتعليم مكان توقفك، وهتلاقي زرار «كمّل من حيث وقفت» في أول الصفحة.</p></div>
+    <div class="card"><div id="wText"></div><p class="note">اضغط على أي آية لتعليم موضع توقفك، وستجد زر «كمّل من حيث وقفت» في أول هذا التبويب.</p></div>
     <div class="card center"><button class="btn" id="wDone"></button> <button class="btn soft" id="wNext">التالي</button></div>
   </div>
 </section>
@@ -169,7 +169,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
   <div class="card center">
     <div class="chips" id="azCats"></div>
     <p class="note" id="azNote"></p>
-    <button class="btn soft" id="azReset">إعادة العدّ من الأول</button>
+    <button class="btn soft" id="azReset">إعادة العدّ من البداية</button>
   </div>
   <div id="azList"></div>
 </section>
@@ -184,7 +184,7 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
     </button>
     <div class="tstats">
       <div><b id="tRounds">0</b><span>دورات</span></div>
-      <div><b id="tTotal">0</b><span>مرات لهذا الذكر</span></div>
+      <div><b id="tTotal">0</b><span>عدد مرات هذا الذكر</span></div>
       <div><b id="tAll">0</b><span>إجمالي كل الأذكار</span></div>
     </div>
     <div class="note">الهدف</div>
@@ -209,7 +209,7 @@ const duaSunna=[
 ["دعاء عام للمتوفين","اللَّهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا، وَشَاهِدِنَا وَغَائِبِنَا، وَصَغِيرِنَا وَكَبِيرِنَا، وَذَكَرِنَا وَأُنْثَانَا. اللَّهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ، وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ. اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهَا وَلَا تَفْتِنَّا بَعْدَهَا.","رواه أبو داود والترمذي"],
 ["دعاء في ذمة الله","اللَّهُمَّ إِنَّ هَنَاءَ بِنْتَ سَالِمٍ فِي ذِمَّتِكَ وَحَبْلِ جِوَارِكَ، فَقِهَا مِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ النَّارِ، وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، فَاغْفِرْ لَهَا وَارْحَمْهَا، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ.","رواه أبو داود وابن ماجه"],
 ["دعاء رفع الدرجة","اللَّهُمَّ اغْفِرْ لَهَا وَارْفَعْ دَرَجَتَهَا فِي الْمَهْدِيِّينَ، وَاخْلُفْهَا فِي عَقِبِهَا فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهَا يَا رَبَّ الْعَالَمِينَ، وَافْسَحْ لَهَا فِي قَبْرِهَا وَنَوِّرْ لَهَا فِيهِ.","رواه مسلم"],
-["دعاء الاحتياج إلى الرحمة","اللَّهُمَّ عَبْدَتُكَ وَابْنَةُ عَبْدِكَ احْتَاجَتْ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهَا، إِنْ كَانَتْ مُحْسِنَةً فَزِدْ فِي حَسَنَاتِهَا، وَإِنْ كَانَتْ مُسِيئَةً فَتَجَاوَزْ عَنْهَا.","رواه الحاكم"],
+["دعاء الاحتياج إلى الرحمة","اللَّهُمَّ أَمَتُكَ وَابْنَةُ عَبْدِكَ احْتَاجَتْ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهَا، إِنْ كَانَتْ مُحْسِنَةً فَزِدْ فِي حَسَنَاتِهَا، وَإِنْ كَانَتْ مُسِيئَةً فَتَجَاوَزْ عَنْهَا.","رواه الحاكم"],
 ["دعاء التثبيت بعد الدفن","اللَّهُمَّ اغْفِرْ لَهَا، اللَّهُمَّ ثَبِّتْهَا عِنْدَ السُّؤَالِ.","ورد عن النبي ﷺ: «استغفروا لأخيكم واسألوا له التثبيت»"],
 ["زيارة القبور","السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ.","رواه مسلم"],
 ["عند المصيبة","إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَاخْلُفْ لِي خَيْرًا مِنْهَا.","رواه مسلم"]
@@ -219,7 +219,7 @@ const duaMayyit=[
 ["اللهم أسكنها الجنة","اللَّهُمَّ أَسْكِنْهَا فَسِيحَ جَنَّاتِكَ، وَأَنْزِلْهَا مَنَازِلَ الصِّدِّيقِينَ وَالشُّهَدَاءِ وَالصَّالِحِينَ، وَحَسُنَ أُولَئِكَ رَفِيقًا."],
 ["نور القبر","اللَّهُمَّ آنِسْ وَحْشَتَهَا، وَارْحَمْ غُرْبَتَهَا، وَنَوِّرْ قَبْرَهَا، وَاجْعَلْهُ رَوْضَةً مِنْ رِيَاضِ الْجَنَّةِ، وَلَا تَجْعَلْهُ حُفْرَةً مِنْ حُفَرِ النَّارِ."],
 ["الفردوس الأعلى","اللَّهُمَّ اجْعَلْ مَقَرَّهَا الْفِرْدَوْسَ الْأَعْلَى، وَاجْمَعْنَا بِهَا فِي جَنَّتِكَ يَا أَرْحَمَ الرَّاحِمِينَ."],
-["تقبل حسناتها","اللَّهُمَّ تَقَبَّلْ حَسَنَاتِهَا، وَضَاعِفْهَا لَهَا أَضْعَافًا كَثِيرَةً، وَاجْعَلْ مَا قَدَّمَتْهُ مِنْ خَيْرٍ نُورًا لَهَا يَوْمَ الْقِيَامَةِ."],
+["تقبّل حسناتها","اللَّهُمَّ تَقَبَّلْ حَسَنَاتِهَا، وَضَاعِفْهَا لَهَا أَضْعَافًا كَثِيرَةً، وَاجْعَلْ مَا قَدَّمَتْهُ مِنْ خَيْرٍ نُورًا لَهَا يَوْمَ الْقِيَامَةِ."],
 ["أمان يوم القيامة","اللَّهُمَّ أَظِلَّهَا فِي ظِلِّ عَرْشِكَ يَوْمَ لَا ظِلَّ إِلَّا ظِلُّكَ، وَيَسِّرْ حِسَابَهَا، وَثَقِّلْ بِالْحَسَنَاتِ مِيزَانَهَا، وَآتِهَا كِتَابَهَا بِيَمِينِهَا."],
 ["الصبر على الفراق","اللَّهُمَّ ارْزُقْنَا الصَّبْرَ وَالسَّلْوَانَ، وَاجْمَعْنَا بِمَنْ فَارَقْنَا فِي دَارِ كَرَامَتِكَ، وَلَا تَحْرِمْنَا أَجْرَ الصَّابِرِينَ."],
 ["الغفران والعفو","اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنْهَا، وَامْحُ عَنْهَا الْخَطَايَا، وَاجْعَلْهَا مِنْ أَهْلِ رِضْوَانِكَ."],
@@ -433,10 +433,10 @@ function azRender(){const y0=window.scrollY;
   $('#azList').innerHTML=items.map(([a,id])=>{
     const counted=a[1]>0;let btn='',cls='card az';
     if(counted){total++;const left=azS[id]!==undefined?azS[id]:a[1];const d=left<=0;if(d){done++;cls+=' done'}
-      btn='<button class="azb" data-id="'+id+'">'+(d?'تم ✓':(a[1]>1?'باقي '+left:'تم'))+'</button>'}
+      btn='<button class="azb" data-id="'+id+'">'+(d?'تمّ ✓':(a[1]>1?'المتبقي '+left:'تمّ'))+'</button>'}
     return '<div class="'+cls+'">'+(a[4]?'<h2>'+a[4]+'</h2>':'')+'<p class="ar">'+tk(a[0],azC)+'</p><p class="src">'+a[2]+'</p>'+btn+'</div>';
   }).join('');
-  $('#azNote').textContent=total?('أنجزت '+done+' من '+total+(done===total?' — تقبّل الله منك 🤍':'')):'';
+  $('#azNote').textContent=total?('أنجزتَ '+done+' من '+total+(done===total?' — تقبّل الله منك 🤍':'')):'';
   $('#azReset').style.display=total?'':'none';
   window.scrollTo(window.scrollX,y0);
 }
@@ -521,10 +521,10 @@ $('#tReset').onclick=()=>{
 $('#tVib').onclick=()=>{TS.v=!TS.v;trender();tsave()};
 trender();azRender();
 $('#shareBtn').onclick=async()=>{
-  const data={title:document.title,text:'صدقة جارية عن روح هناء سالم جمعه عبدالحليم، ادعُ لها واقرأ لها',url:location.href.split('#')[0]};
+  const data={title:document.title,text:'صدقة جارية عن روح المغفور لها بإذن الله تعالى هناء سالم أحمد جمعة عبد الحليم، ادعُ لها واقرأ لها',url:location.href.split('#')[0]};
   try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(data.url);$('#shareMsg').textContent='اتنسخ اللينك، ابعته لأي حد.';return}catch(e){}
-  $('#shareMsg').textContent='انسخ اللينك من شريط العنوان وابعته.';
+  try{await navigator.clipboard.writeText(data.url);$('#shareMsg').textContent='تم نسخ الرابط، أرسله لأي شخص.';return}catch(e){}
+  $('#shareMsg').textContent='انسخ الرابط من شريط العنوان وأرسله.';
 };
 
 
@@ -565,25 +565,26 @@ function renderUnit(m,id,mark){
   return h;
 }
 function wHome(){
-  $('#wirdMsg').style.display='none';$('#wirdRead').style.display='none';$('#wirdHome').style.display='';
+  $('#wirdMsg').style.display='none';$('#wirdRead').style.display='none';$('#qMain').style.display='';$('#wirdHome').style.display='';
+  $('#wQuick').innerHTML=[[36,'يس'],[67,'الملك'],[18,'الكهف'],[2,'البقرة'],[55,'الرحمن'],[56,'الواقعة'],[32,'السجدة']].map(q=>'<button class="wbtn" data-id="'+q[0]+'">'+q[1]+'</button>').join('');
   const rc=$('#wirdResume');
-  if(W.mark){rc.style.display='';rc.innerHTML='<h2>كمّل من حيث وقفت</h2><p class="note" style="margin:0 0 6px">'+unitTitle(W.mark.m,W.mark.id)+' · سورة '+WN[W.mark.s-1]+' · آية '+toAr(W.mark.a)+'</p><button class="btn" id="wResume" style="margin-top:0">متابعة القراءة</button>'}
+  if(W.mark){rc.style.display='';rc.innerHTML='<h2>كمّل من حيث وقفت</h2><p class="note" style="margin:0 0 6px">'+(W.mark.m==='j'?unitTitle('j',W.mark.id)+' · ':'')+'سورة '+WN[W.mark.s-1]+' · آية '+toAr(W.mark.a)+'</p><button class="btn" id="wResume" style="margin-top:0">متابعة القراءة</button>'}
   else rc.style.display='none';
   document.querySelectorAll('#wSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===wMode));
   const n=wMode==='j'?30:114;let h='<div class="wgrid">';
   for(let i=1;i<=n;i++){const d=W.done[wMode+i];h+='<button class="wbtn'+(d?' done':'')+'" data-id="'+i+'">'+(wMode==='j'?'جزء '+toAr(i):WN[i-1])+(d?' ✓':'')+'</button>'}
   $('#wList').innerHTML=h+'</div>';
   const cnt=Object.keys(W.done).filter(k=>k[0]===wMode).length;
-  $('#wProg').textContent='أنجزت '+toAr(cnt)+' من '+toAr(n)+(wMode==='j'?' جزء':' سورة');
+  $('#wProg').textContent='أنجزتَ '+toAr(cnt)+' من '+toAr(n)+(wMode==='j'?' جزءًا':' سورةً');
 }
 function wDoneBtn(){
   const d=W.done[wCur.m+wCur.id];
-  $('#wDone').textContent=d?'تمت القراءة ✓ (اضغط للتراجع)':'تم قراءة '+(wCur.m==='j'?'هذا الجزء':'هذه السورة');
+  $('#wDone').textContent=d?'تمّت القراءة ✓ (اضغط للتراجع)':'تمّت قراءة '+(wCur.m==='j'?'هذا الجزء':'هذه السورة');
   $('#wDone').classList.toggle('soft',!!d);
 }
 function wOpen(m,id,toMark){
   wCur={m,id};
-  $('#wirdHome').style.display='none';$('#wirdRead').style.display='';
+  $('#qMain').style.display='none';$('#wirdRead').style.display='';
   $('#wTitle').textContent=unitTitle(m,id);
   $('#wText').innerHTML=renderUnit(m,id,(W.mark&&W.mark.m===m&&W.mark.id===id)?W.mark:null);
   $('#wText').style.fontSize=(1.5*W.fs)+'rem';
@@ -593,14 +594,16 @@ function wOpen(m,id,toMark){
   if(mk)setTimeout(()=>mk.scrollIntoView({block:'center'}),60);else window.scrollTo(0,0);
 }
 async function wInit(){
-  if(!Q){
-    const msg=$('#wirdMsg');msg.style.display='';$('#wirdHome').style.display='none';msg.textContent='لحظات…';
-    await loadQ();
-    if(!Q){msg.innerHTML='<p style="margin:0">ورد القرآن الكريم لسه بيتجهّز على الموقع. جرّب بعد شوية.</p>';return}
-  }
-  if($('#wirdRead').style.display==='none')wHome();
+  if(Q){if($('#wirdRead').style.display==='none')wHome();return}
+  const msg=$('#wirdMsg');msg.style.display='';msg.textContent='لحظات…';
+  await loadQ();
+  msg.style.display='none';
+  if(!Q){$('#qFallback').style.display='';return}
+  $('#qFallback').style.display='none';
+  wHome();
 }
-document.querySelector('[data-t=wird]').addEventListener('click',wInit);
+document.querySelector('[data-t=quran]').addEventListener('click',wInit);
+$('#wQuick').onclick=e=>{const b=e.target.closest('.wbtn');if(b)wOpen('s',+b.dataset.id)};
 $('#wSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;wMode=b.dataset.m;wHome()};
 $('#wList').onclick=e=>{const b=e.target.closest('.wbtn');if(b)wOpen(wMode,+b.dataset.id)};
 $('#wirdResume').onclick=e=>{if(e.target.id==='wResume'&&W.mark)wOpen(W.mark.m,W.mark.id,true)};
@@ -621,8 +624,8 @@ $('#wPlus').onclick=()=>{W.fs=Math.min(2,+(W.fs+.1).toFixed(1));$('#wText').styl
   let dismissed=false;try{dismissed=localStorage.getItem('pwa-dismissed')==='1'}catch(e){}
   let dp=null;
   const show=()=>{if(!standalone&&!dismissed)card.style.display='block'};
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;txt.textContent='يفتح بعدها من أيقونة على شاشتك، وبدون إنترنت.';btn.style.display='inline-block';show()});
-  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone){txt.textContent='لتثبيته على الآيفون: افتح الصفحة في سفاري، اضغط زر المشاركة (المربع والسهم)، ثم اختر «إضافة إلى الشاشة الرئيسية».';show()}
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;txt.textContent='سيفتح بعدها من أيقونة على شاشتك، وبدون إنترنت.';btn.style.display='inline-block';show()});
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone){txt.textContent='لتثبيته على الآيفون: افتح الصفحة في متصفح سفاري، ثم اضغط زر المشاركة (المربع والسهم)، واختر «إضافة إلى الشاشة الرئيسية».';show()}
   btn.onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;card.style.display='none'};
   document.getElementById('installClose').onclick=()=>{card.style.display='none';try{localStorage.setItem('pwa-dismissed','1')}catch(e){}};
   window.addEventListener('appinstalled',()=>{card.style.display='none'});
