@@ -97,61 +97,64 @@ footer{text-align:center;color:var(--mute);font-size:.9rem;margin-top:30px}
 .wv.mark{background:var(--soft);outline:2px solid var(--accent)}
 .wbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 
-/* ===== المسبحة الجديدة ===== */
-.tsb{background:linear-gradient(165deg,#0d2a47 0%,#173f66 55%,#1e4f7d 100%);color:#eef4fb;border:0;box-shadow:0 14px 40px rgba(13,42,71,.35);text-align:center;position:relative;overflow:hidden}
-.tsb::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;background:radial-gradient(ellipse,rgba(255,255,255,.14),transparent 65%);pointer-events:none}
-.tsb .note,.tsb .tsb-stats span{color:#b9cde2}
-.tsb-modes{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;margin-bottom:10px;position:relative}
-.tsb-modes button{font:inherit;border:0;background:transparent;color:#cfe0f1;padding:7px 18px;border-radius:999px;cursor:pointer}
-.tsb-modes button.on{background:#e3c984;color:#14181c;font-weight:700}
-.tsb .chip{background:rgba(255,255,255,.08);color:#e8f1fb;border-color:rgba(255,255,255,.18)}
-.tsb .chip.on{background:#e3c984;color:#14181c;border-color:#e3c984}
-.tsb-seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0 10px}
-.tsb-seq .sp{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.9rem;color:#cfe0f1}
-.tsb-seq .sp.on{background:#e3c984;color:#14181c;font-weight:700}
-.tsb-seq .sp.done{background:rgba(227,201,132,.25);color:#f5e3a8}
-.tsb-z{color:#fff;min-height:3.2em;font-size:1.55rem;position:relative;margin:0}
-.tdial{position:relative;display:block;width:min(300px,84vw);aspect-ratio:1;margin:8px auto;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.12),rgba(255,255,255,0) 62%);cursor:pointer;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:visible}
-.tdial:active .tdn{transform:scale(.97)}
-.tdial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#tBeads{transform-origin:150px 150px;transition:transform .28s cubic-bezier(.3,1.4,.5,1)}
-.bd{fill:#f1ece0;opacity:.88}.bd.g{fill:#e3c984;opacity:1}
-.tr-trk{fill:none;stroke:rgba(255,255,255,.14);stroke-width:9}
-.tr-prg{fill:none;stroke:url(#gg);stroke-width:9;stroke-linecap:round;stroke-dasharray:653.45;stroke-dashoffset:653.45;transform:rotate(-90deg);transform-origin:150px 150px;transition:stroke-dashoffset .22s ease;filter:drop-shadow(0 0 7px rgba(227,201,132,.65))}
-.tr-mark{fill:#e3c984;filter:drop-shadow(0 0 4px rgba(227,201,132,.8))}
-.tdn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:transform .12s}
-#tCount{font-family:Amiri,serif;font-size:4.8rem;font-weight:700;line-height:1.1;color:#fff;text-shadow:0 2px 18px rgba(227,201,132,.35)}
-#tCount.bump{animation:bump .18s ease-out}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
-.tdn small{color:#b9cde2;font-size:.95rem}
-.trip{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;border:2px solid rgba(227,201,132,.85);pointer-events:none;animation:trip .65s ease-out forwards}
-@keyframes trip{to{transform:scale(9);opacity:0}}
-.tsp{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;background:#f5e3a8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none;animation:tsp .95s ease-out forwards}
-@keyframes tsp{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.3);opacity:0}}
-.tdial.pulse{animation:dpulse .9s ease-out}
-@keyframes dpulse{0%{box-shadow:0 0 0 0 rgba(227,201,132,.55)}100%{box-shadow:0 0 0 46px rgba(227,201,132,0)}}
-.tsb-flash{min-height:1.6em;color:#f5e3a8;font-weight:600;opacity:0;transition:opacity .3s}
-.tsb-flash.show{opacity:1}
-.tsb-stats{display:flex;justify-content:space-around;margin:6px 0 12px}
-.tsb-stats b{display:block;font-size:1.4rem;color:#e3c984;line-height:1.4}
-.tsb-stats span{font-size:.78rem}
-.tsb-goal{margin:6px 0 4px}
-.goalbar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
-.goalbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d4a24c,#f5e3a8);border-radius:999px;transition:width .3s}
-.goaltxt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.88rem;margin-top:6px;color:#dbe8f5}
+/* ===== المسبحة ===== */
+.tz{padding:18px 16px 14px;text-align:center}
+.tz-seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.tz-seg button{font:inherit;font-size:.9rem;border:0;background:transparent;color:var(--mute);padding:7px 16px;border-radius:9px;cursor:pointer}
+.tz-seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.tz-dhikr{display:flex;align-items:center;gap:6px;margin:14px 0 0}
+.tz-dhikr .ar{flex:1;font-size:1.55rem;line-height:1.95;margin:0;min-height:3.6em;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.tz-nav{flex:none;border:0;background:var(--soft);width:38px;height:38px;border-radius:50%;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+.tz-pick{font:inherit;font-size:.86rem;border:0;background:none;color:var(--accent);cursor:pointer;padding:2px 10px}
+.tz-pick::after{content:" ▾"}.tz-pick.open::after{content:" ▴"}
+.tz-list{margin:8px 0 2px;padding:10px;background:var(--soft);border-radius:14px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tz-seq{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 0}
+.tz-seq .sp{padding:5px 12px;border-radius:999px;background:var(--soft);font-size:.88rem;color:var(--mute)}
+.tz-seq .sp.on{background:var(--accent);color:var(--card);font-weight:600}
+.tz-seq .sp.done{color:var(--accent)}
+.tdial{position:relative;display:block;width:min(272px,76vw);aspect-ratio:1;margin:14px auto 6px;padding:0;border:0;border-radius:50%;background:var(--card);box-shadow:0 10px 28px rgba(0,0,0,.10),0 0 0 1px var(--line);cursor:pointer;color:var(--ink);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tdial:active{transform:scale(.98)}
+.tdial svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+.tr-trk{fill:none;stroke:var(--soft);stroke-width:8}
+.tr-prg{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-dasharray:578.05;stroke-dashoffset:578.05;transform:rotate(-90deg);transform-origin:100px 100px;transition:stroke-dashoffset .2s ease}
+.tdn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#tCount{font-family:Cairo,Tahoma,sans-serif;font-size:4.4rem;font-weight:600;line-height:1.15;color:var(--ink)}
+#tCount.bump{animation:bump .16s ease-out}
+@keyframes bump{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+.tdn small{color:var(--mute);font-size:.95rem}
+.tdial.pulse{animation:dpulse .8s ease-out}
+@keyframes dpulse{0%{box-shadow:0 10px 28px rgba(0,0,0,.10),0 0 0 1px var(--line),0 0 0 0 var(--accent)}100%{box-shadow:0 10px 28px rgba(0,0,0,.10),0 0 0 1px var(--line),0 0 0 24px rgba(0,0,0,0)}}
+.tz-flash{min-height:1.5em;color:var(--accent);font-weight:600;font-size:.95rem;opacity:0;transition:opacity .3s}
+.tz-flash.show{opacity:1}
+.tz-acts{display:flex;justify-content:center;gap:22px;margin:6px 0 14px}
+.tz-act{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:var(--mute);font:inherit;font-size:.78rem;cursor:pointer;padding:0}
+.tz-act svg{box-sizing:content-box;padding:11px;background:var(--soft);border-radius:50%;color:var(--ink)}
+.tz-act.on svg{background:var(--accent);color:var(--card)}
+.tz-stats{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:12px}
+.tz-stats b{display:block;font-size:1.25rem;font-weight:700;color:var(--ink);line-height:1.4}
+.tz-stats span{font-size:.76rem;color:var(--mute)}
+.tz-set h2{margin:16px 0 8px;font-size:.95rem;color:var(--ink)}
+.tz-set h2:first-child{margin-top:0}
+.goalbar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.goalbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .3s}
+.goaltxt{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.88rem;margin-top:6px;color:var(--mute)}
 .goalset{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.goalset input,.tsb input{font:inherit;width:150px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;text-align:center}
-.goalset input::placeholder{color:#9fb6cd}
+.goalset input{font:inherit;width:160px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
 .goalset .btn{margin-top:0;padding:6px 16px}
-.tsb-week{display:flex;gap:6px;align-items:flex-end;height:86px;margin:14px 6px 10px}
+.tsb-week{display:flex;gap:6px;align-items:flex-end;height:90px;margin:4px 4px 0}
 .wk{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}
-.wk i{display:block;width:100%;max-width:26px;background:rgba(255,255,255,.22);border-radius:6px 6px 2px 2px;min-height:4px}
-.wk.td i{background:linear-gradient(180deg,#f5e3a8,#d4a24c)}
-.wk b{font-size:.68rem;color:#dbe8f5;font-weight:600;min-height:1em}
-.wk span{font-size:.7rem;color:#b9cde2}
-.tsb .tctl .btn{background:rgba(255,255,255,.12);color:#eef4fb}
-.tsb .tgt .chip{font-size:.9rem}
-@media (prefers-reduced-motion:reduce){.trip,.tsp,.tdial.pulse,#tCount.bump{animation:none}#tBeads,.tr-prg{transition:none}}
+.wk i{display:block;width:100%;max-width:26px;background:var(--soft);border-radius:6px 6px 2px 2px;min-height:4px}
+.wk.td i{background:var(--accent)}
+.wk b{font-size:.68rem;color:var(--mute);font-weight:600;min-height:1em}
+.wk span{font-size:.7rem;color:var(--mute)}
+.tz-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tz-row:last-of-type{border-bottom:0}
+.sw{flex:none;width:46px;height:28px;border-radius:999px;background:var(--line);border:0;position:relative;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:inset-inline-start .2s}
+.sw[aria-checked=true]{background:var(--accent)}
+.sw[aria-checked=true]::after{inset-inline-start:21px}
+@media (prefers-reduced-motion:reduce){.tdial.pulse,#tCount.bump{animation:none}.tr-prg,.sw,.sw::after{transition:none}}
 /* ===== الصلاة ===== */
 .sal-hero{background:linear-gradient(165deg,#0d2a47,#1e4f7d);color:#eef4fb;border:0}
 .sal-hero .note{color:#b9cde2}
@@ -228,8 +231,6 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
     <div id="wirdHome" style="display:none">
       <div class="card" id="wirdResume" style="display:none"></div>
       <div id="khatma"></div>
-      <h3>فتح سريع</h3>
-      <div class="wgrid" id="wQuick"></div>
       <h3>القرآن الكريم كاملًا</h3>
       <div class="card center">
         <div class="seg" id="wSeg"><button data-m="j" class="on">الأجزاء</button><button data-m="s">السور</button></div>
@@ -263,46 +264,49 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 </section>
 
 <section id="tasbeeh">
-  <div class="card tsb">
-    <div class="tsb-modes" id="tModes"><button data-md="free" class="on">تسبيح حر</button><button data-md="seq">سلسلة بعد الصلاة</button></div>
-    <div class="chips" id="tChips"></div>
-    <div class="tsb-seq" id="tSeq" style="display:none"></div>
-    <p class="ar tsb-z" id="zikr"></p>
+  <div class="card tz">
+    <div class="tz-seg" id="tModes"><button data-md="free" class="on">تسبيح حر</button><button data-md="seq">سلسلة بعد الصلاة</button></div>
+    <div class="tz-dhikr">
+      <button class="tz-nav" id="zPrev" aria-label="الذكر السابق"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+      <p class="ar" id="zikr"></p>
+      <button class="tz-nav" id="zNext" aria-label="الذكر التالي"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+    </div>
+    <button class="tz-pick" id="tPick">اختيار ذكر آخر</button>
+    <div class="tz-list" id="tList" style="display:none"><div class="chips2" id="tChips"></div></div>
+    <div class="tz-seq" id="tSeq" style="display:none"></div>
     <button class="tdial" id="tBtn" aria-label="سبّح">
-      <svg viewBox="0 0 300 300" aria-hidden="true">
-        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e3a8"/><stop offset="1" stop-color="#d4a24c"/></linearGradient></defs>
-        <g id="tBeads"></g>
-        <circle class="tr-trk" cx="150" cy="150" r="104"/>
-        <circle class="tr-prg" id="tRing" cx="150" cy="150" r="104"/>
-        <path d="M150 4 l10 17 h-20z" class="tr-mark"/>
-      </svg>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="tr-trk" cx="100" cy="100" r="92"/><circle class="tr-prg" id="tRing" cx="100" cy="100" r="92"/></svg>
       <span class="tdn"><span id="tCount">٠</span><small id="tTarget"></small></span>
     </button>
-    <div class="tsb-flash" id="tFlash"></div>
-    <div class="tsb-stats">
+    <div class="tz-flash" id="tFlash"></div>
+    <div class="tz-acts">
+      <button class="tz-act" id="tUndo"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg><span>تراجع</span></button>
+      <button class="tz-act" id="tReset"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>تصفير</span></button>
+      <button class="tz-act" id="tSetBtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg><span>الإعدادات</span></button>
+    </div>
+    <div class="tz-stats">
       <div><b id="tToday">٠</b><span>اليوم</span></div>
       <div><b id="tRounds">٠</b><span>دورات هذا الذكر</span></div>
       <div><b id="tAll">٠</b><span>الإجمالي</span></div>
     </div>
-    <div class="tsb-goal">
-      <div class="goalbar"><i id="goalFill"></i></div>
-      <div class="goaltxt"><span id="goalTxt"></span><span id="streakTxt"></span></div>
-      <div class="goalset"><input id="goalIn" type="number" inputmode="numeric" min="1" placeholder="غيّر هدفك اليومي"><button class="btn soft" id="goalSet">حفظ</button></div>
-    </div>
+  </div>
+  <div class="card tz-set" id="tSettings" style="display:none">
+    <h2>الهدف اليومي</h2>
+    <div class="goalbar"><i id="goalFill"></i></div>
+    <div class="goaltxt"><span id="goalTxt"></span><span id="streakTxt"></span></div>
+    <div class="goalset"><input id="goalIn" type="number" inputmode="numeric" min="1" placeholder="غيّر هدفك اليومي"><button class="btn soft" id="goalSet">حفظ</button></div>
+    <h2>آخر ٧ أيام</h2>
     <div class="tsb-week" id="tWeek"></div>
     <div id="tTargetsBox">
-      <div class="note">الهدف</div>
+      <h2>هدف هذا الذكر</h2>
       <div class="tgt" id="tTargets"></div>
       <div class="goalset"><input id="tCustom" type="number" inputmode="numeric" min="1" placeholder="هدف مخصص"><button class="btn soft" id="tCustomSet">تعيين</button></div>
     </div>
-    <div class="tctl">
-      <button class="btn soft" id="tUndo">تراجع</button>
-      <button class="btn soft" id="tReset">تصفير</button>
-      <button class="btn soft" id="tSnd">الصوت: متوقف</button>
-      <button class="btn soft" id="tVib">الاهتزاز: يعمل</button>
-      <button class="btn soft" id="tWake">إبقاء الشاشة: عادي</button>
-    </div>
-    <p class="note">اضغط على الدائرة للتسبيح، واهدِ ثواب تسبيحك لروحها. كل أرقامك محفوظة على جهازك.</p>
+    <h2>التفضيلات</h2>
+    <div class="tz-row"><span>الاهتزاز</span><button class="sw" id="tVib" role="switch" aria-checked="true" aria-label="الاهتزاز"></button></div>
+    <div class="tz-row"><span>صوت النقر والنغمة</span><button class="sw" id="tSnd" role="switch" aria-checked="false" aria-label="الصوت"></button></div>
+    <div class="tz-row"><span>إبقاء الشاشة مضاءة أثناء التسبيح</span><button class="sw" id="tWake" role="switch" aria-checked="false" aria-label="إبقاء الشاشة مضاءة"></button></div>
+    <p class="note" style="margin-bottom:0">اهدِ ثواب تسبيحك لروحها. كل أرقامك محفوظة على جهازك.</p>
   </div>
 </section>
 
@@ -632,7 +636,7 @@ $('#amenBtn').onclick=()=>{amen++;st.set('amen',amen);$('#amenCount').textConten
 const TS=(()=>{try{return JSON.parse(localStorage.getItem('tsb'))||{}}catch(e){return {}}})();
 TS.z=(TS.z>=0&&TS.z<tasbeeh.length)?TS.z:0;TS.all=TS.all||0;TS.d=TS.d||{};TS.v=TS.v!==false;
 TS.days=TS.days||{};TS.goal=TS.goal||100;TS.snd=!!TS.snd;TS.wake=!!TS.wake;TS.seq=!!TS.seq;TS.step=TS.step||0;
-const SEQ=[0,1,2];
+const SEQ=[0,1,2],CIRC=578.05;
 const tcur=()=>TS.d[TS.z]||(TS.d[TS.z]={c:0,r:0,n:0,t:tasbeeh[TS.z][1]});
 const tsave=()=>{try{localStorage.setItem('tsb',JSON.stringify(TS))}catch(e){}};
 const vib=p=>{if(TS.v&&navigator.vibrate)navigator.vibrate(p)};
@@ -643,15 +647,12 @@ function tone(f,dur,vol,type){
   try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
     o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur)}catch(e){}
 }
-const tick=()=>tone(660,.06,.07,'triangle');
-const chime=()=>{tone(880,.28,.14);setTimeout(()=>tone(1175,.4,.14),150)};
+const tick=()=>tone(660,.05,.06,'triangle');
+const chime=()=>{tone(880,.25,.12);setTimeout(()=>tone(1175,.35,.12),150)};
 let wl=null;
 async function setWake(on){try{if(on&&navigator.wakeLock&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen')}else if(wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(TS.wake&&document.visibilityState==='visible')setWake(true)});
 const TARGETS=[33,100,500,1000,0];
-const NB=33;let rot=0;
-(function(){let h='';for(let i=0;i<NB;i++){const a=i*2*Math.PI/NB,x=150+134*Math.sin(a),y=150-134*Math.cos(a),big=i%11===0;
-  h+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(big?8:6)+'" class="'+(big?'bd g':'bd')+'"/>'}$('#tBeads').innerHTML=h})();
 $('#tChips').innerHTML=tasbeeh.map((t,i)=>'<button class="chip" data-i="'+i+'">'+t[2]+'</button>').join('');
 $('#tTargets').innerHTML=TARGETS.map(t=>'<button class="chip" data-t="'+t+'">'+(t||'مفتوح')+'</button>').join('');
 function streak(){let n=0;const d=new Date();if(!TS.days[dk(d)])d.setDate(d.getDate()-1);while(TS.days[dk(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
@@ -660,51 +661,41 @@ function weekBars(){
   const mx=Math.max(1,...vals.map(v=>v[1]));
   $('#tWeek').innerHTML=vals.map((v,i)=>'<div class="wk'+(i===6?' td':'')+'"><b>'+(v[1]?toAr(v[1]):'')+'</b><i style="height:'+Math.max(4,Math.round(v[1]/mx*100))+'%"></i><span>'+v[0].toLocaleDateString('ar-EG',{weekday:'short'})+'</span></div>').join('');
 }
-function flash(m){const f=$('#tFlash');f.textContent=m;f.classList.remove('show');void f.offsetWidth;f.classList.add('show');clearTimeout(flash.t);flash.t=setTimeout(()=>f.classList.remove('show'),2800)}
+function flash(m){const f=$('#tFlash');f.textContent=m;f.classList.remove('show');void f.offsetWidth;f.classList.add('show');clearTimeout(flash.t);flash.t=setTimeout(()=>f.classList.remove('show'),2600)}
 function trender(){
   const d=tcur(),t=d.t,today=TS.days[dk()]||0;
   $('#zikr').textContent=tasbeeh[TS.z][0];
   $('#tCount').textContent=toAr(d.c);
   $('#tTarget').textContent=t?('من '+toAr(t)):'عدّ مفتوح';
-  $('#tRing').style.strokeDashoffset=t?(653.45*(1-Math.min(d.c/t,1))):653.45;
+  $('#tRing').style.strokeDashoffset=t?(CIRC*(1-Math.min(d.c/t,1))):CIRC;
   $('#tRounds').textContent=toAr(d.r);$('#tToday').textContent=toAr(today);$('#tAll').textContent=toAr(TS.all);
   const g=TS.goal;$('#goalFill').style.width=Math.min(100,Math.round(today/g*100))+'%';
-  $('#goalTxt').textContent='هدف اليوم: '+toAr(today)+' من '+toAr(g)+(today>=g?' — تقبّل الله 🤍':'');
-  const st=streak();$('#streakTxt').textContent=st?('🔥 سلسلة: '+(st===1?'يوم واحد':st===2?'يومان':toAr(st)+(st<=10?' أيام':' يومًا'))):'ابدأ سلسلتك اليوم';
-  $('#tVib').textContent='الاهتزاز: '+(TS.v?'يعمل':'متوقف');
-  $('#tSnd').textContent='الصوت: '+(TS.snd?'يعمل':'متوقف');
-  $('#tWake').textContent='إبقاء الشاشة: '+(TS.wake?'مضاءة':'عادي');
+  $('#goalTxt').textContent=toAr(today)+' من '+toAr(g)+(today>=g?' — تقبّل الله':'');
+  const st=streak();$('#streakTxt').textContent=st?('سلسلة: '+(st===1?'يوم واحد':st===2?'يومان':toAr(st)+(st<=10?' أيام':' يومًا'))):'ابدأ سلسلتك اليوم';
+  $('#tVib').setAttribute('aria-checked',String(TS.v));$('#tSnd').setAttribute('aria-checked',String(TS.snd));$('#tWake').setAttribute('aria-checked',String(TS.wake));
   document.querySelectorAll('#tModes button').forEach(b=>b.classList.toggle('on',(b.dataset.md==='seq')===TS.seq));
-  $('#tChips').style.display=TS.seq?'none':'';$('#tTargetsBox').style.display=TS.seq?'none':'';
-  $('#tSeq').style.display=TS.seq?'':'none';
-  if(TS.seq)$('#tSeq').innerHTML=SEQ.map((ix,i)=>'<span class="sp'+(i<TS.step?' done':'')+(i===TS.step?' on':'')+'">'+toAr(i+1)+'. '+tasbeeh[ix][2]+(i<TS.step?' ✓':'')+'</span>').join('');
+  const free=!TS.seq;
+  $('#tPick').style.display=free?'':'none';$('#zPrev').style.visibility=$('#zNext').style.visibility=free?'visible':'hidden';
+  if(!free)$('#tList').style.display='none';
+  $('#tTargetsBox').style.display=free?'':'none';
+  $('#tSeq').style.display=free?'none':'';
+  if(!free)$('#tSeq').innerHTML=SEQ.map((ix,i)=>'<span class="sp'+(i<TS.step?' done':'')+(i===TS.step?' on':'')+'">'+toAr(i+1)+'. '+tasbeeh[ix][2]+(i<TS.step?' ✓':'')+'</span>').join('');
   document.querySelectorAll('#tChips .chip').forEach(c=>c.classList.toggle('on',+c.dataset.i===TS.z));
   document.querySelectorAll('#tTargets .chip').forEach(c=>c.classList.toggle('on',+c.dataset.t===t));
   weekBars();
-  const on=document.querySelector('#tChips .chip.on');if(on&&on.scrollIntoView&&!TS.seq)keepY(()=>on.scrollIntoView({block:'nearest',inline:'center'}));
 }
-function ripple(ev){
-  const b=$('#tBtn'),r=b.getBoundingClientRect(),el=document.createElement('span');el.className='trip';
-  const x=ev&&ev.clientX?ev.clientX-r.left:r.width/2,y=ev&&ev.clientY?ev.clientY-r.top:r.height/2;
-  el.style.left=x+'px';el.style.top=y+'px';b.appendChild(el);setTimeout(()=>el.remove(),700);
-}
-function burst(){
-  const b=$('#tBtn');for(let i=0;i<12;i++){const s=document.createElement('span'),a=i/12*2*Math.PI,r=110+Math.random()*50;
-    s.className='tsp';s.style.setProperty('--dx',Math.round(Math.sin(a)*r)+'px');s.style.setProperty('--dy',Math.round(-Math.cos(a)*r)+'px');b.appendChild(s);setTimeout(()=>s.remove(),1000)}
-  b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
-}
+function pulse(){const b=$('#tBtn');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
 function complete(){
-  chime();vib([80,50,80]);burst();
+  chime();vib([80,50,80]);pulse();
   if(TS.seq){TS.step++;
-    if(TS.step>=SEQ.length){TS.step=0;TS.z=SEQ[0];flash('اكتملت السلسلة، تقبّل الله منك 🤍')}
+    if(TS.step>=SEQ.length){TS.step=0;TS.z=SEQ[0];flash('اكتملت السلسلة، تقبّل الله منك')}
     else{TS.z=SEQ[TS.step];flash('التالي: '+tasbeeh[TS.z][2])}
-  }else flash('تحقّق الهدف، تقبّل الله منك 🤍');
+  }else flash('تحقّق الهدف، تقبّل الله منك');
 }
-function tap(ev){
+function tap(){
   const d=tcur();d.c++;d.n++;TS.all++;
   const k=dk();TS.days[k]=(TS.days[k]||0)+1;
-  rot+=360/NB;$('#tBeads').style.transform='rotate('+rot+'deg)';
-  ripple(ev);const c=$('#tCount');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+  const c=$('#tCount');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
   if(d.t&&d.c>=d.t){d.c=0;d.r++;complete()}else{vib(12);tick()}
   trender();tsave();
 }
@@ -713,7 +704,7 @@ function undo(){
   if(d.c>0){d.c--;d.n--;ok=true}
   else if(TS.seq&&TS.step>0){TS.step--;TS.z=SEQ[TS.step];const p=tcur();p.c=Math.max(0,(p.t||1)-1);p.n=Math.max(0,p.n-1);ok=true}
   else if(d.r>0&&d.t){d.r--;d.c=d.t-1;d.n--;ok=true}
-  if(ok){TS.all=Math.max(0,TS.all-1);TS.days[k]=Math.max(0,(TS.days[k]||0)-1);rot-=360/NB;$('#tBeads').style.transform='rotate('+rot+'deg)'}
+  if(ok){TS.all=Math.max(0,TS.all-1);TS.days[k]=Math.max(0,(TS.days[k]||0)-1)}
   trender();tsave();
 }
 function setSeq(on){
@@ -721,18 +712,23 @@ function setSeq(on){
   if(on){TS.step=0;TS.z=SEQ[0];SEQ.forEach(i=>{const d=TS.d[i]||(TS.d[i]={c:0,r:0,n:0,t:tasbeeh[i][1]});d.c=0;d.t=tasbeeh[i][1]})}
   trender();tsave();
 }
+function stepZikr(dir){TS.z=(TS.z+dir+tasbeeh.length)%tasbeeh.length;trender();tsave()}
 $('#tBtn').onclick=tap;
 $('#tModes').onclick=e=>{const b=e.target.closest('button');if(b)setSeq(b.dataset.md==='seq')};
-$('#tChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;TS.z=+c.dataset.i;trender();tsave()};
+$('#zPrev').onclick=()=>stepZikr(-1);
+$('#zNext').onclick=()=>stepZikr(1);
+$('#tPick').onclick=()=>{const l=$('#tList');l.style.display=l.style.display==='none'?'':'none';$('#tPick').classList.toggle('open',l.style.display!=='none')};
+$('#tChips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;TS.z=+c.dataset.i;$('#tList').style.display='none';$('#tPick').classList.remove('open');trender();tsave()};
 $('#tTargets').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const d=tcur();d.t=+c.dataset.t;if(d.t&&d.c>=d.t)d.c=0;trender();tsave()};
 $('#tCustomSet').onclick=()=>{const v=parseInt($('#tCustom').value,10);if(v>0&&v<=100000){const d=tcur();d.t=v;if(d.c>=v)d.c=0;$('#tCustom').value='';trender();tsave()}};
 $('#goalSet').onclick=()=>{const v=parseInt($('#goalIn').value,10);if(v>0&&v<=1000000){TS.goal=v;$('#goalIn').value='';trender();tsave()}};
 $('#tUndo').onclick=undo;
+$('#tSetBtn').onclick=()=>{const s=$('#tSettings'),open=s.style.display==='none';s.style.display=open?'':'none';$('#tSetBtn').classList.toggle('on',open);if(open)setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'nearest'}),50)};
 let rt=null;
 $('#tReset').onclick=()=>{
-  const btn=$('#tReset');
-  if(!rt){btn.textContent='اضغط للتأكيد';rt=setTimeout(()=>{rt=null;btn.textContent='تصفير'},3000);return}
-  clearTimeout(rt);rt=null;btn.textContent='تصفير';
+  const lb=$('#tReset span');
+  if(!rt){lb.textContent='تأكيد؟';rt=setTimeout(()=>{rt=null;lb.textContent='تصفير'},3000);return}
+  clearTimeout(rt);rt=null;lb.textContent='تصفير';
   const d=tcur();TS.all=Math.max(0,TS.all-d.n);d.c=0;d.r=0;d.n=0;trender();tsave();
 };
 $('#tVib').onclick=()=>{TS.v=!TS.v;trender();tsave()};
@@ -789,7 +785,6 @@ function renderUnit(m,id,mark){
 }
 function wHome(){
   $('#wirdMsg').style.display='none';$('#wirdRead').style.display='none';$('#qMain').style.display='';$('#wirdHome').style.display='';
-  $('#wQuick').innerHTML=[[36,'يس'],[67,'الملك'],[18,'الكهف'],[2,'البقرة'],[55,'الرحمن'],[56,'الواقعة'],[32,'السجدة']].map(q=>'<button class="wbtn" data-id="'+q[0]+'">'+q[1]+'</button>').join('');
   const rc=$('#wirdResume');
   if(W.mark&&(W.mark.m!=='k'||KP)){rc.style.display='';rc.innerHTML='<h2>كمّل من حيث وقفت</h2><p class="note" style="margin:0 0 6px">'+(W.mark.m!=='s'?unitTitle(W.mark.m,W.mark.id)+' · ':'')+'سورة '+WN[W.mark.s-1]+' · آية '+toAr(W.mark.a)+'</p><button class="btn" id="wResume" style="margin-top:0">متابعة القراءة</button>'}
   else rc.style.display='none';
@@ -828,7 +823,6 @@ async function wInit(){
   wHome();
 }
 document.querySelector('[data-t=quran]').addEventListener('click',wInit);
-$('#wQuick').onclick=e=>{const b=e.target.closest('.wbtn');if(b)wOpen('s',+b.dataset.id)};
 $('#wSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;wMode=b.dataset.m;wHome()};
 $('#wList').onclick=e=>{const b=e.target.closest('.wbtn');if(b)wOpen(wMode,+b.dataset.id)};
 $('#wirdResume').onclick=e=>{if(e.target.id==='wResume'&&W.mark)wOpen(W.mark.m,W.mark.id,true)};
